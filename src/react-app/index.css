@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --card: 217 33% 17%;
+    --card-foreground: 210 40% 98%;
+    --popover: 217 33% 17%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 187 100% 42%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 215 28% 25%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 215 28% 20%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 187 100% 42%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 28% 25%;
+    --input: 215 28% 25%;
+    --ring: 187 100% 42%;
+    --radius: 0.5rem;
+    
+    /* Industrial Chart Colors */
+    --chart-1: 187 100% 42%;
+    --chart-2: 142 76% 36%;
+    --chart-3: 45 93% 47%;
+    --chart-4: 262 83% 58%;
+    --chart-5: 0 84% 60%;
+    
+    /* Status Colors */
+    --status-online: 142 76% 36%;
+    --status-warning: 45 93% 47%;
+    --status-offline: 0 84% 60%;
+    --status-processing: 187 100% 42%;
+    
+    /* Industrial Accent Colors */
+    --industrial-cyan: 187 100% 42%;
+    --industrial-navy: 222 47% 11%;
+    --industrial-steel: 215 28% 25%;
+    --industrial-glow: 187 100% 50%;
+    
+    --sidebar: 217 33% 17%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 187 100% 42%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 215 28% 25%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 215 28% 25%;
+    --sidebar-ring: 187 100% 42%;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --card: 217 33% 17%;
+    --card-foreground: 210 40% 98%;
+    --popover: 217 33% 17%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 187 100% 42%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 215 28% 25%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 215 28% 20%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 187 100% 42%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 28% 25%;
+    --input: 215 28% 25%;
+    --ring: 187 100% 42%;
+    --chart-1: 187 100% 42%;
+    --chart-2: 142 76% 36%;
+    --chart-3: 45 93% 47%;
+    --chart-4: 262 83% 58%;
+    --chart-5: 0 84% 60%;
+    --sidebar: 217 33% 17%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 187 100% 42%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 215 28% 25%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 215 28% 25%;
+    --sidebar-ring: 187 100% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter Variable", "Inter", system-ui, sans-serif;
+  }
+
+  button:not([disabled]),
+  [role="button"]:not([disabled]) {
+    cursor: pointer;
+  }
+}
+
+/* Custom Industrial Animations */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px hsl(187 100% 42% / 0.5), 0 0 10px hsl(187 100% 42% / 0.3); }
+  50% { box-shadow: 0 0 10px hsl(187 100% 42% / 0.8), 0 0 20px hsl(187 100% 42% / 0.5); }
+}
+
+@keyframes conveyor-move {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes data-flow {
+  0% { opacity: 0.3; transform: translateY(0); }
+  50% { opacity: 1; }
+  100% { opacity: 0.3; transform: translateY(20px); }
+}
+
+@keyframes status-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes scan-line {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-conveyor {
+  animation: conveyor-move 3s linear infinite;
+}
+
+.animate-data-flow {
+  animation: data-flow 1.5s ease-in-out infinite;
+}
+
+.animate-status-blink {
+  animation: status-blink 1s ease-in-out infinite;
+}
+
+.animate-scan-line {
+  animation: scan-line 2s ease-in-out infinite;
+}
+
+/* Industrial Grid Pattern */
+.industrial-grid {
+  background-image: 
+    linear-gradient(to right, hsl(215 28% 25% / 0.3) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(215 28% 25% / 0.3) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Glow Effects */
+.glow-cyan {
+  box-shadow: 0 0 10px hsl(187 100% 42% / 0.5), 0 0 20px hsl(187 100% 42% / 0.3);
+}
+
+.glow-green {
+  box-shadow: 0 0 10px hsl(142 76% 36% / 0.5), 0 0 20px hsl(142 76% 36% / 0.3);
+}
+
+.glow-yellow {
+  box-shadow: 0 0 10px hsl(45 93% 47% / 0.5), 0 0 20px hsl(45 93% 47% / 0.3);
+}
+
+.glow-red {
+  box-shadow: 0 0 10px hsl(0 84% 60% / 0.5), 0 0 20px hsl(0 84% 60% / 0.3);
+}
